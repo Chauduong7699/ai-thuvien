@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #6f7fd8, #8a55d6);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.topbar .left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+.group-name {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.topbar .right {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* MAIN */
+.container {
+  max-width: 420px;
+  margin: 16px auto;
+  background: #f6f7fb;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 90px);
+}
+
+/* TOOLBAR */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #e5e7f5;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn.primary {
+  background: #6f7fd8;
+  color: white;
+}
+
+.btn.danger {
+  background: #ff6b6b;
+  color: white;
+}
+
+/* CHAT */
+.chat-box {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.msg.user {
+  background: #6f7fd8;
+  color: white;
+  align-self: flex-end;
+}
+
+.msg.ai {
+  background: #e9ebf7;
+  align-self: flex-start;
+}
+
+/* INPUT */
+.input-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.input-area button {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #6f7fd8;
+  color: white;
+  font-size: 14px;
+}
+
+/* MOBILE TỐI ƯU */
+@media (max-width: 480px) {
+  .container {
+    margin: 0;
+    border-radius: 0;
+    height: calc(100vh - 60px);
+  }
+
+  .topbar .right {
+    font-size: 12px;
+  }
+}

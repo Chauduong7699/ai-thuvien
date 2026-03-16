@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thư viện số thông minh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="left">
+    <img src="{{ url_for('static', filename='image/logo.png') }}" class="logo">
+    <span class="group-name">C25K56S</span>
+  </div>
+  <div class="right">
+    THƯ VIỆN SỐ THÔNG MINH
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- TOOL BAR -->
+  <div class="toolbar">
+    <label class="btn">
+      📄 Chọn PDF
+      <input type="file" id="pdfFile" hidden>
+    </label>
+    <button class="btn primary" onclick="uploadPDF()">Upload</button>
+    <button class="btn danger" onclick="newChat()">Chat mới</button>
+  </div>
+
+  <!-- CHAT BOX -->
+  <div id="chatBox" class="chat-box"></div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <input type="text" id="question" placeholder="Nhập câu hỏi..." onkeydown="if(event.key==='Enter') ask()">
+    <button onclick="ask()">Gửi</button>
+  </div>
+
+</main>
+
+<script>
+function appendMessage(role, text) {
+  const box = document.getElementById("chatBox");
+
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.innerText = text;
+
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+
+  return div; // ⚠️ QUAN TRỌNG
+}
+
+
+function uploadPDF() {
+  const file = document.getElementById("pdfFile").files[0];
+  if (!file) return alert("Chưa chọn PDF");
+
+  const fd = new FormData();
+  fd.append("file", file);
+
+  appendMessage("ai", "⏳ AI đang phân tích tài liệu...");
+
+  fetch("/upload", { method: "POST", body: fd })
+    .then(r => r.json())
+    .then(d => appendMessage("ai", d.message));
+}
+
+function ask() {
+  const q = document.getElementById("question").value.trim();
+  if (!q) return;
+
+  appendMessage("user", q);
+  document.getElementById("question").value = "";
+
+  // Tạo bubble loading và GIỮ LẠI reference
+  const loadingMsg = appendMessage("ai", "⏳ AI đang phân tích dữ liệu...");
+
+  fetch("/ask", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: q })
+  })
+    .then(r => r.json())
+    .then(d => {
+      // 🔥 THAY NỘI DUNG loading BẰNG CÂU TRẢ LỜI
+      loadingMsg.innerText = d.answer || "❌ Không có phản hồi từ AI";
+    })
+    .catch(() => {
+      loadingMsg.innerText = "❌ Lỗi khi gọi AI";
+    });
+}
+
+
+function newChat() {
+  document.getElementById("chatBox").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
